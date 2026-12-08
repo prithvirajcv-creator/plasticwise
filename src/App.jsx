@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
@@ -272,6 +272,11 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [plastic, setPlastic] = useState(null);
   const [error, setError] = useState("");
+    // Wake up Render backend in the background as soon as the site opens
+  useEffect(() => {
+    fetch(`${API_URL}/api/health`).catch(() => {});
+  }, []);
+
   const [scanMessage, setScanMessage] = useState("");
 
   const fileInputRef = useRef(null);

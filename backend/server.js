@@ -11,16 +11,17 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // MIDDLEWARE
-app.use(
-  cors({
-    origin: [
-      "https://plasticwise-ki67.netlify.app",
-      "http://localhost:5173",
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  })
-);
+const corsOptions = {
+  origin: [
+    "https://plasticwise-ki67.netlify.app",
+    "http://localhost:5173",
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions)); // Explicitly handle browser preflight checks
 
 app.use(express.json());
 

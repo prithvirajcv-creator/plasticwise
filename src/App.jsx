@@ -10,7 +10,9 @@ import {
 } from "@react-three/drei";
 import "./App.css";
 
-const API_URL = "https://plasticwise.onrender.com";
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "https://plasticwise.onrender.com";
 
 const portals = [
   { id: "home", label: "HOME", number: "01" },
